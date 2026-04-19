@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="description" content="AI Pose Guide — Real-time pose detection and coaching using MediaPipe and computer vision" />
+    <meta name="theme-color" content="#0a0a14" />
+    <!-- PWA manifest -->
+    <link rel="manifest" href="/manifest.json" />
+
+    <title>AI Pose Guide</title>
+
+    <!-- Google Fonts — Inter for UI, Outfit for headings -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+
+    <!--
+      ╔══════════════════════════════════════════════════════════╗
+      ║  MediaPipe Libraries (loaded from CDN)                  ║
+      ║                                                          ║
+      ║  WHY CDN instead of npm?                                ║
+      ║  MediaPipe npm packages embed WASM binaries that         ║
+      ║  Vite's bundler can't process without heavy config.     ║
+      ║  CDN approach is the officially recommended pattern     ║
+      ║  for web projects — zero config, always up-to-date.    ║
+      ╚══════════════════════════════════════════════════════════╝
+    -->
+    <script
+      src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"
+      crossorigin="anonymous"
+    ></script>
+    <script
+      src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js"
+      crossorigin="anonymous"
+    ></script>
+    <script
+      src="https://cdn.jsdelivr.net/npm/@mediapipe/pose/pose.js"
+      crossorigin="anonymous"
+    ></script>
+
+    <!--
+      ╔══════════════════════════════════════════════════════════╗
+      ║  TensorFlow.js + MobileNet (Phase 4 — Scene Detection)  ║
+      ║                                                          ║
+      ║  TF.js runs GPU-accelerated ML in the browser via WebGL ║
+      ║  MobileNet classifies camera frames into ImageNet        ║
+      ║  categories which we map → Beach/City/Mountain/etc.     ║
+      ╚══════════════════════════════════════════════════════════╝
+    -->
+    <script
+      src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.11.0/dist/tf.min.js"
+      crossorigin="anonymous"
+    ></script>
+    <script
+      src="https://cdn.jsdelivr.net/npm/@tensorflow-models/mobilenet@2.1.0/dist/mobilenet.min.js"
+      crossorigin="anonymous"
+    ></script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

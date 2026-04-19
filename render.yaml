@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: ai-pose-guide
+    env: docker
+    region: ohio # Change this if needed when deploying
+    plan: free
+    autoDeploy: true
+    envVars:
+      - key: PORT
+        value: 8000
+      - key: FRONTEND_ORIGIN
+        # When served locally from Render, origin is same as host
+        value: "https://ai-pose-guide.onrender.com"
