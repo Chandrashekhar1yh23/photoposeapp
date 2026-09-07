@@ -132,6 +132,8 @@ The frontend is a progressive web application build with modern React.
 - **Frontend can't reach backend**: Make sure your backend is running on `http://localhost:8000`. If you changed the port, you will need to update the `VITE_API_BASE_URL` in the frontend setup.
 
 ---
+**Have suggestions or ideas for improvement? Feel free to share your feedback or open an issue.**
+
 
 ## 🛠️ Built With
 
