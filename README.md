@@ -86,11 +86,6 @@ The backend powers data persistence, analytics, and complex server-side model in
    ```
    *(Alternatively, run `uvicorn main:app --reload --port 8000`)*
 
-   > ✅ The backend should now be running at **http://localhost:8000**
-   > You can view the API documentation at **http://localhost:8000/docs**
-
----
-
 ### Step 2: Set Up and Run the Frontend (React + Vite)
 
 The frontend is a progressive web application build with modern React.
